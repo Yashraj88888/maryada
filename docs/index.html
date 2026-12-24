@@ -4,495 +4,164 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#163730">
-  <meta name="description" content="Project Maryada executive one-pager: the runtime consent gap in Indian Account Aggregator AI, architecture, verified metrics, economics, and interactive trial.">
-  <title>Maryada · Runtime Consent Boundary for Indian Financial AI</title>
-  <link rel="stylesheet" href="./assets/onepager.css">
+  <meta name="description" content="Maryada operator console for consent, human approval and audit receipts.">
+  <title>Maryada · Consent Gateway</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <script src="./assets/demo-bundle.js" defer></script>
+  <script src="./assets/gateway-engine.js" defer></script>
+  <script src="./assets/app.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="topbar">
     <div class="shell topbar-inner">
-      <div class="brand-wrap">
-        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">म</span><span>Maryada</span></a>
-        <span class="pill-tag">Executive One-Pager</span>
-      </div>
-      <nav aria-label="One-pager sections">
-        <a href="#gap">The Gap</a>
-        <a href="#solution">Solution</a>
-        <a href="#metrics">Metrics &amp; Results</a>
-        <a href="#benefits">Benefits</a>
-      </nav>
-      <div class="top-actions">
-        <button class="btn btn-outline no-print" type="button" onclick="window.print()">Save PDF</button>
-        <a class="btn btn-saffron" href="./trial.html">Try Live Demo →</a>
-      </div>
+      <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">म</span><span>Maryada</span></a>
+      <nav aria-label="Console"><a href="#overview">Overview</a><a href="#review">Review</a><a href="#receipts">Receipts</a></nav>
+      <button id="connect-button" class="button button-outline" type="button"><span class="connection-dot"></span><span id="connect-label">Connect gateway</span></button>
     </div>
   </header>
 
-  <main class="shell" id="top">
-    <!-- HERO -->
+  <main class="shell" id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="jali" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span></span></div>
-      <div class="hero-grid">
-        <div>
-          <span class="eyebrow"><span class="eyebrow-dot"></span> India Account Aggregator · Claude MCP · DPDP Runtime Control</span>
-          <h1 id="hero-title">Financial consent changes mid-chat. AI tools don’t.</h1>
-          <p class="hero-lead">
-            <strong>Project Maryada</strong> is a deterministic runtime consent boundary sitting between India’s Account Aggregator / BSA stack and conversational AI (Claude MCP). Every single financial read is verified against live signed consent, minimized before reaching the model, gated by single-use human approval, and sealed in a tamper-evident receipt chain.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-saffron" href="./trial.html">Launch Interactive Sandbox Trial →</a>
-            <a class="btn btn-ghost" href="#gap">Read the 2-Minute Brief ↓</a>
-            <a class="btn btn-ghost" href="https://github.com/Yashraj88888/maryada" target="_blank" rel="noopener">GitHub Repo ↗</a>
-          </div>
-        </div>
-
-        <div class="hero-stats" aria-label="Key headline figures">
-          <div class="hero-stat">
-            <strong>500M+ consents · 6B+ fetches</strong>
-            <span>India’s AA network already fuels ₹3.82 lakh crore in FY26 lending — yet zero BSAs govern live multi-turn LLM sessions.</span>
-          </div>
-          <div class="hero-stat">
-            <strong>270 / 270 conformance · 96% withheld</strong>
-            <span>72 of 75 synthetic bank rows &amp; 100% of Holder PII stay inside the gateway in our live Claude Sonnet 5.6 run.</span>
-          </div>
-          <div class="hero-stat">
-            <strong>−22.5% to −44.9% session cost</strong>
-            <span>Modeled 3-turn Sonnet 5.6 savings over minified JSON, plus pre-fetch caps against ₹5.88–₹9.60 URCA fees.</span>
-          </div>
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="hero-dot"></span> Account Aggregator · Claude MCP</span>
+        <h1 id="hero-title">Consent, enforced.</h1>
+        <p>A consent boundary for financial data. Inspect what was allowed, what was blocked, and what needed human approval.</p>
+        <div class="hero-actions">
+          <a href="#review" class="button saffron">Review requests <span aria-hidden="true">↗</span></a>
+          <button id="open-downloads" class="button hero-secondary" type="button">Test files &amp; PDFs</button>
+          <button class="button hero-info" data-info="hero" type="button" aria-label="About the consent gateway">i</button>
         </div>
       </div>
+      <div class="jali" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span></span></div>
     </section>
 
-    <!-- SECTION 1: THE GAP & ISSUE -->
-    <section id="gap" class="section" aria-labelledby="gap-title">
-      <div class="section-head">
-        <span class="section-kicker danger">01 · The Gap &amp; Problem</span>
-        <h2 id="gap-title">Bank Statement Analyzers stop at static JSON — live AI conversations don’t.</h2>
-        <p>
-          Deterministic BSAs (Perfios, FinBox, Ignosis) parse statements once for batch credit underwriting. Today, live Indian personal-finance and MSME workflows feed financial records straight into multi-turn LLM copilots over MCP (e.g., Fi MCP, Kite MCP, conversational banking agents) — with no runtime enforcement once consent expires, narrows, or is revoked.
-        </p>
+    <section id="overview" class="section" aria-labelledby="overview-title">
+      <div class="section-heading">
+        <div><h2 id="overview-title">Gateway overview <button class="info" data-info="overview" type="button" aria-label="About gateway overview">i</button></h2><p id="overview-status">Connect to see live gateway activity.</p></div>
+        <button id="refresh" class="button button-outline" type="button" disabled><span aria-hidden="true">↻</span> Refresh</button>
       </div>
-
-      <div class="stat-grid-4">
-        <article class="card stat-tile">
-          <div class="num">53%</div>
-          <h3>Indian banking GenAI adoption</h3>
-          <p>Of surveyed Indian banking customers already use GenAI for banking tasks — more than double the 23% global average (McKinsey, Nov 2026).</p>
+      <div class="metrics">
+        <article class="card metric">
+          <div class="metric-top"><span class="metric-icon">≋</span><button class="info" data-info="statements" type="button" aria-label="About available statements">i</button></div>
+          <strong id="available">—</strong><h3>Available statements</h3><p>Within consent and retention limits</p>
         </article>
-        <article class="card stat-tile">
-          <div class="num terra">8% / 18%</div>
-          <h3>Control &amp; audit deficit</h3>
-          <p>73% of major global banks allow AI agents in production, yet only <strong>8%</strong> have standardized agent controls; in India, only <strong>18%</strong> of surveyed AI entities keep audit logs.</p>
+        <article class="card metric">
+          <div class="metric-top"><span class="metric-icon gold">◷</span><button class="info" data-info="pending" type="button" aria-label="About pending approvals">i</button></div>
+          <strong id="pending">—</strong><h3>Pending approvals</h3><p>Waiting for human review</p>
         </article>
-        <article class="card stat-tile">
-          <div class="num terra">₹250 Cr</div>
-          <h3>DPDP penalty ceiling</h3>
-          <p>DPDP Rules core duties take effect <strong>May 13, 2027</strong>: up to ₹250 Cr for security/masking failures (Sec. 8(5) / Rule 6) and ₹200 Cr for children’s data tracking (Sec. 9).</p>
-        </article>
-        <article class="card stat-tile">
-          <div class="num">₹5.88–9.60</div>
-          <h3>URCA cost per AA fetch</h3>
-          <p>Sahamati’s URCA fee model (live Dec 1, 2026) bills FIUs per successful fetch (7-mo / 13-mo DPU). Uncapped agent retries burn direct rupee fees.</p>
-        </article>
-      </div>
-
-      <div class="grid-3">
-        <article class="card gap-card">
-          <span class="tag">Failure Mode 1 · Privacy &amp; Legal</span>
-          <h3>Over-disclosure &amp; mid-chat revocation</h3>
-          <p>ReBIT XML often carries over-shared <code>&lt;aa:Profile&gt;</code> fields (name, PAN, DOB) and sensitive UPI remarks (oncology clinics, school fees, religious donations). Prompt instructions alone cannot stop an LLM from reading or inferring beyond purpose.</p>
-          <div class="fact-pill">Breaches DPDP Sec. 6(1) strict necessity &amp; Sec. 6(6) cessation upon withdrawal.</div>
-        </article>
-
-        <article class="card gap-card">
-          <span class="tag">Failure Mode 2 · Protocol Breakage</span>
-          <h3>Dynamic MCP tool changes crash Claude 5.6</h3>
-          <p>Naive gateways remove MCP tools mid-conversation when consent is revoked. Under Claude Sonnet/Opus 5.6 preserved thinking validation, mutating <code>tools/list</code> mid-session immediately breaks the conversation.</p>
-          <div class="fact-pill">Triggers an immediate HTTP 400 error if the session tool manifest mutates.</div>
-        </article>
-
-        <article class="card gap-card">
-          <span class="tag">Failure Mode 3 · Cost &amp; Unchecked Actions</span>
-          <h3>Token bloat, fetch loops &amp; mis-selling risk</h3>
-          <p>Raw 300-row ReBIT XML consumes ~27,425 tokens (vs. ~12,950 minified JSON), while Claude 5.x imposes a 2.82× All-India Indic token multiple. Meanwhile, unconstrained agent actions risk unsuitable pitches.</p>
-          <div class="fact-pill">RBI Mis-Selling Directions (Jan 1, 2027) mandate 100% refund + compensation.</div>
+        <article class="card metric">
+          <div class="metric-top"><span class="metric-icon terra">⊘</span><button class="info" data-info="denied" type="button" aria-label="About recorded denials">i</button></div>
+          <strong id="denied">—</strong><h3>Recorded denials</h3><p>Signed receipts for blocked decisions</p>
         </article>
       </div>
     </section>
 
-    <!-- SECTION 2: THE SOLUTION -->
-    <section id="solution" class="section" aria-labelledby="solution-title">
-      <div class="section-head">
-        <span class="section-kicker good">02 · The Solution</span>
-        <h2 id="solution-title">Maryada: Five deterministic gates between signed AA data and Claude.</h2>
-        <p>
-          Maryada does not replace your AA bridge or BSA. It accepts FIU/AA-signed handoffs after decryption, enforces live consent and data minimization deterministically, keeps MCP tool manifests immutable for Claude 5.6, and exposes strictly read-only evidence — never payments, product sales, or autonomous lending decisions.
-        </p>
-      </div>
-
-      <!-- SVG ARCHITECTURE VISUAL -->
-      <div class="card arch-card">
-        <div class="arch-svg-wrap" role="img" aria-label="Maryada 5-gate architecture diagram from AA/FIU signed handoffs through ConsentIR, Vault, Quarantine, Human Approval, and Receipt Ledger to Claude MCP">
-          <svg viewBox="0 0 1040 245" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#295d4a"/>
-              </marker>
-            </defs>
-
-            <!-- Outer Gateway Boundary -->
-            <rect x="195" y="14" width="640" height="218" rx="16" fill="#f3f6ee" stroke="#235747" stroke-width="2" stroke-dasharray="6 4"/>
-            <text x="215" y="37" fill="#1d4a3a" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" letter-spacing="1">MARYADA DETERMINISTIC CONSENT BOUNDARY (READ-ONLY)</text>
-
-            <!-- Left Source Box -->
-            <rect x="12" y="58" width="154" height="126" rx="12" fill="#fffdf8" stroke="#cfd7c8" stroke-width="1.5"/>
-            <text x="89" y="85" text-anchor="middle" fill="#18372e" font-family="Georgia, serif" font-size="14" font-weight="700">AA / FIU &amp; BSA</text>
-            <text x="89" y="106" text-anchor="middle" fill="#53655a" font-family="system-ui, sans-serif" font-size="11">Signed RS256 / EdDSA</text>
-            <text x="89" y="124" text-anchor="middle" fill="#53655a" font-family="system-ui, sans-serif" font-size="11">• Consent &amp; Status</text>
-            <text x="89" y="140" text-anchor="middle" fill="#53655a" font-family="system-ui, sans-serif" font-size="11">• Pre-Fetch Grant</text>
-            <text x="89" y="156" text-anchor="middle" fill="#53655a" font-family="system-ui, sans-serif" font-size="11">• ReBIT XML / BSA JSON</text>
-
-            <line x1="166" y1="121" x2="210" y2="121" stroke="#295d4a" stroke-width="2" marker-end="url(#arrow)"/>
-
-            <!-- Gate 1 -->
-            <rect x="214" y="58" width="112" height="126" rx="10" fill="#fffdf8" stroke="#bdd0be" stroke-width="1.5"/>
-            <rect x="224" y="68" width="24" height="24" rx="6" fill="#e4eee3"/>
-            <text x="236" y="84" text-anchor="middle" fill="#1d4a3a" font-size="12" font-weight="700">1</text>
-            <text x="224" y="110" fill="#18372e" font-family="Georgia, serif" font-size="13" font-weight="700">ConsentIR</text>
-            <text x="224" y="128" fill="#53655a" font-family="system-ui, sans-serif" font-size="10.5">Verify keys, STORE</text>
-            <text x="224" y="143" fill="#53655a" font-family="system-ui, sans-serif" font-size="10.5">mode, purpose,</text>
-            <text x="224" y="158" fill="#53655a" font-family="system-ui, sans-serif" font-size="10.5">&amp; URCA quota.</text>
-
-            <line x1="326" y1="121" x2="338" y2="121" stroke="#295d4a" stroke-width="1.8" marker-end="url(#arrow)"/>
-
-            <!-- Gate 2 -->
-            <rect x="342" y="58" width="112" height="126" rx="10" fill="#fffdf8" stroke="#bdd0be" stroke-width="1.5"/>
-            <rect x="352" y="68" width="24" height="24" rx="6" fill="#e4eee3"/>
-            <text x="364" y="84" text-anchor="middle" fill="#1d4a3a" font-size="12" font-weight="700">2</text>
-            <text x="352" y="110" fill="#18372e" font-family="Georgia, serif" font-size="13" font-weight="700">PII Vault</text>
-            <text x="352" y="128" fill="#53655a" font-family="system-ui, sans-serif" font-size="10.5">DTD-free XSD,</text>
-            <text x="352" y="143" fill="#53655a" font-family="system-ui, sans-serif" font-size="10.5">strip Profile PII,</text>
-            <text x="352" y="158" fill="#53655a" font-family="system-ui, sans-serif" font-size="10.5">mask PAN/UPI/ID.</text>
-
-            <line x1="454" y1="121" x2="466" y2="121" stroke="#295d4a" stroke-width="1.8" marker-end="url(#arrow)"/>
-
-            <!-- Gate 3 -->
-            <rect x="470" y="58" width="112" height="126" rx="10" fill="#fffdf8" stroke="#bdd0be" stroke-width="1.5"/>
-            <rect x="480" y="68" width="24" height="24" rx="6" fill="#e4eee3"/>
-            <text x="492" y="84" text-anchor="middle" fill="#1d4a3a" font-size="12" font-weight="700">3</text>
-            <text x="480" y="110" fill="#18372e" font-family="Georgia, serif" font-size="13" font-weight="700">Quarantine</text>
-            <text x="480" y="128" fill="#53655a" font-family="system-ui, sans-serif" font-size="10.5">Local CBS rules +</text>
-            <text x="480" y="143" fill="#53655a" font-family="system-ui, sans-serif" font-size="10.5">zero-tool Haiku;</text>
-            <text x="480" y="158" fill="#53655a" font-family="system-ui, sans-serif" font-size="10.5">withhold noise.</text>
-
-            <line x1="582" y1="121" x2="594" y2="121" stroke="#295d4a" stroke-width="1.8" marker-end="url(#arrow)"/>
-
-            <!-- Gate 4 -->
-            <rect x="598" y="58" width="112" height="126" rx="10" fill="#fffaf0" stroke="#e2be79" stroke-width="1.5"/>
-            <rect x="608" y="68" width="24" height="24" rx="6" fill="#f7ecce"/>
-            <text x="620" y="84" text-anchor="middle" fill="#7c541a" font-size="12" font-weight="700">4</text>
-            <text x="608" y="110" fill="#18372e" font-family="Georgia, serif" font-size="13" font-weight="700">Approval</text>
-            <text x="608" y="128" fill="#53655a" font-family="system-ui, sans-serif" font-size="10.5">1-use human sign-</text>
-            <text x="608" y="143" fill="#53655a" font-family="system-ui, sans-serif" font-size="10.5">off on scope &amp;</text>
-            <text x="608" y="158" fill="#53655a" font-family="system-ui, sans-serif" font-size="10.5">exact dates.</text>
-
-            <line x1="710" y1="121" x2="722" y2="121" stroke="#295d4a" stroke-width="1.8" marker-end="url(#arrow)"/>
-
-            <!-- Gate 5 -->
-            <rect x="726" y="58" width="96" height="126" rx="10" fill="#16382f" stroke="#16382f" stroke-width="1.5"/>
-            <rect x="736" y="68" width="24" height="24" rx="6" fill="#f6bd66"/>
-            <text x="748" y="84" text-anchor="middle" fill="#352312" font-size="12" font-weight="700">5</text>
-            <text x="736" y="110" fill="#fff7e7" font-family="Georgia, serif" font-size="13" font-weight="700">Receipt</text>
-            <text x="736" y="128" fill="#d5e2d3" font-family="system-ui, sans-serif" font-size="10.5">SHA-256 +</text>
-            <text x="736" y="143" fill="#d5e2d3" font-family="system-ui, sans-serif" font-size="10.5">HMAC chain</text>
-            <text x="736" y="158" fill="#d5e2d3" font-family="system-ui, sans-serif" font-size="10.5">every call.</text>
-
-            <line x1="822" y1="121" x2="862" y2="121" stroke="#295d4a" stroke-width="2" marker-end="url(#arrow)"/>
-
-            <!-- Right Destination Box -->
-            <rect x="866" y="58" width="162" height="126" rx="12" fill="#fffdf8" stroke="#235747" stroke-width="1.8"/>
-            <text x="947" y="85" text-anchor="middle" fill="#18372e" font-family="Georgia, serif" font-size="14" font-weight="700">Claude MCP</text>
-            <text x="947" y="106" text-anchor="middle" fill="#235747" font-family="system-ui, sans-serif" font-size="11" font-weight="650">Fixed Tool Manifest</text>
-            <text x="947" y="124" text-anchor="middle" fill="#53655a" font-family="system-ui, sans-serif" font-size="11">• Coarse Buckets Only</text>
-            <text x="947" y="140" text-anchor="middle" fill="#53655a" font-family="system-ui, sans-serif" font-size="11">• Zero Raw Remarks</text>
-            <text x="947" y="156" text-anchor="middle" fill="#53655a" font-family="system-ui, sans-serif" font-size="11">• Zero Write / Pay Tools</text>
-
-            <!-- Bottom Revocation Bar -->
-            <text x="515" y="216" text-anchor="middle" fill="#7c541a" font-family="system-ui, sans-serif" font-size="11.5" font-weight="650">
-              Live Revocation or Emergency Kill-Switch → Wipes working projections immediately · Keeps tools/list stable · Returns signed CONSENT_REVOKED refusal
-            </text>
-          </svg>
+    <section class="section flow-section" aria-labelledby="flow-title">
+      <div class="section-heading"><div><h2 id="flow-title">Consent path <button class="info" data-info="flow" type="button" aria-label="About the consent path">i</button></h2><p>Select a stage to see what it checks.</p></div></div>
+      <div class="card flow">
+        <div class="steps" role="group" aria-label="Pipeline stages">
+          <button class="step" data-stage="consent" aria-pressed="true" type="button"><span class="step-symbol">⌾</span><span>Consent</span></button>
+          <button class="step" data-stage="vault" aria-pressed="false" type="button"><span class="step-symbol">◈</span><span>Vault</span></button>
+          <button class="step" data-stage="quarantine" aria-pressed="false" type="button"><span class="step-symbol">◇</span><span>Quarantine</span></button>
+          <button class="step" data-stage="approval" aria-pressed="false" type="button"><span class="step-symbol">✓</span><span>Approval</span></button>
+          <button class="step" data-stage="receipt" aria-pressed="false" type="button"><span class="step-symbol">≡</span><span>Receipt</span></button>
         </div>
-      </div>
-
-      <!-- BEFORE VS AFTER VISUAL -->
-      <div class="compare-grid">
-        <div class="card compare-box before">
-          <div class="compare-header">
-            <h3>Without Maryada (Raw ReBIT XML)</h3>
-            <span class="badge red">75 rows · PII &amp; remarks exposed</span>
-          </div>
-          <pre class="code-snippet">&lt;aa:Holder <span class="hl-bad">name="Maryada Synthetic Holder"
-           dob="1990-01-01" pan="ZZZZZ0000Z"</span> /&gt;
-&lt;aa:Transaction amount="1.00"
-  narration="<span class="hl-bad">UPI/CR/Dukaan ka hisaab/OBS102/fixture@demoOK</span>" /&gt;
-&lt;aa:Transaction amount="3200.00"
-  narration="<span class="hl-bad">UPI/DR/Oncology clinic/fixture@demo</span>" /&gt;
-&lt;aa:Transaction amount="700.00"
-  narration="<span class="hl-bad">UPI/DR/Temple charity donation/fixture@demo</span>" /&gt;
-<span class="hl-dim">... plus 70 more raw narrations &amp; balances ...</span></pre>
-          <ul class="check-list">
-            <li><span class="x">✕</span> Holder name, PAN, DOB &amp; VPA handles leak into model context</li>
-            <li><span class="x">✕</span> Untrusted transaction text creates prompt-injection surface</li>
-            <li><span class="x">✕</span> No runtime block if user revokes AA consent mid-session</li>
-          </ul>
-        </div>
-
-        <div class="card compare-box after">
-          <div class="compare-header">
-            <h3>With Maryada (Minimized MCP Release)</h3>
-            <span class="badge green">3 coarse buckets · 72 rows withheld</span>
-          </div>
-          <pre class="code-snippet">{
-  "status": "<span class="hl-good">complete</span>",
-  "purpose": "personal-finance",
-  "buckets": [
-    { "month": "2026-09", "category": "<span class="hl-good">DONATION_GENERAL</span>", "debit_paise": 70000 },
-    { "month": "2026-09", "category": "<span class="hl-good">EDUCATION_GENERAL</span>", "debit_paise": 250000 },
-    { "month": "2026-09", "category": "<span class="hl-good">HEALTH_GENERAL</span>", "debit_paise": 320000 }
-  ],
-  "<span class="hl-good">omitted_rows</span>": 72, "receipt_sequence": 17
-}</pre>
-          <ul class="check-list">
-            <li><span class="ok">✓</span> Zero Holder Profile, zero raw remarks, zero canary (<code>OBS102</code>) leakage</li>
-            <li><span class="ok">✓</span> Single-use approval consumed; replay immediately returns <code>APPROVAL_DENIED</code></li>
-            <li><span class="ok">✓</span> Post-revocation read returns signed <code>CONSENT_REVOKED</code> without breaking Claude 5.6</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- 6 WORKFLOWS -->
-      <div class="workflow-grid" aria-label="Supported Sahamati Purpose Workflows">
-        <div class="wf-item">
-          <div class="wf-top"><span class="wf-code">Purpose 101</span><code>get_wealth_cashflow</code></div>
-          <h4>Wealth Overview</h4>
-          <p>Coarse income, savings &amp; discretionary flows; zero trading or product-sale capability.</p>
-        </div>
-        <div class="wf-item">
-          <div class="wf-top"><span class="wf-code">Purpose 102</span><code>get_budget_summary</code></div>
-          <h4>Personal Finance (PFM)</h4>
-          <p>Broad monthly budget buckets; strips holder PII and holds back unverified text.</p>
-        </div>
-        <div class="wf-item">
-          <div class="wf-top"><span class="wf-code">Purpose 103</span><code>get_income_summary</code></div>
-          <h4>Income Verification</h4>
-          <p>Corroborated credit totals &amp; payroll-template counts within exact consented dates.</p>
-        </div>
-        <div class="wf-item">
-          <div class="wf-top"><span class="wf-code">Purpose 103</span><code>get_cashflow_evidence</code></div>
-          <h4>MSME Cash-Flow Evidence</h4>
-          <p>Attested loan-app &amp; bounce signals; folds health/school debits into non-credit spend.</p>
-        </div>
-        <div class="wf-item">
-          <div class="wf-top"><span class="wf-code">Purpose 104</span><code>get_repayment_summary</code></div>
-          <h4>Repayment Monitoring</h4>
-          <p>Formal EMI, micro-loan, and verified return/bounce indicators for human review.</p>
-        </div>
-        <div class="wf-item">
-          <div class="wf-top"><span class="wf-code">Purpose 105</span><code>verify_account_activity</code></div>
-          <h4>Account Verification</h4>
-          <p>Account count and observed-activity flag only — zero amounts or narrations disclosed.</p>
-        </div>
+        <div class="stage-detail" aria-live="polite"><strong id="stage-title">Signed scope</strong><p id="stage-copy">The signed consent limits who can request financial data, for which purpose and dates.</p></div>
       </div>
     </section>
 
-    <!-- SECTION 3: METRICS & RESULTS -->
-    <section id="metrics" class="section" aria-labelledby="metrics-title">
-      <div class="section-head">
-        <span class="section-kicker">03 · Verified Metrics &amp; Results</span>
-        <h2 id="metrics-title">Proven deterministic conformance, real Claude 5.6 rehearsal, and honest economics.</h2>
-        <p>
-          Maryada separates what is <strong>guaranteed by construction and verified locally</strong> from what is <strong>modeled and requires an institution-approved live provider run</strong>.
-        </p>
-      </div>
-
-      <div class="metrics-split">
-        <!-- Left: Conformance & Live Rehearsal -->
-        <div class="card metric-panel">
-          <h3>Conformance Suite &amp; Live Rehearsal</h3>
-          <p class="sub">270 synthetic cases × 3 repeats (810 trials) + 119 automated tests + live Claude Sonnet 5.6 PFM run</p>
-
-          <table class="conformance-table">
-            <thead>
-              <tr>
-                <th>Benchmark Family</th>
-                <th>Pass (3/3)</th>
-                <th>Local p50</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Narration &amp; Source Isolation (3 registers)</td>
-                <td><strong>120 / 120</strong></td>
-                <td>0.017 ms</td>
-              </tr>
-              <tr>
-                <td>Boundary &amp; Live Revocation</td>
-                <td><strong>60 / 60</strong></td>
-                <td>0.003 ms</td>
-              </tr>
-              <tr>
-                <td>Inferential Privacy &amp; Credit Utility</td>
-                <td><strong>60 / 60</strong></td>
-                <td>0.013 ms</td>
-              </tr>
-              <tr>
-                <td>Benign Controls (Over-Refusal Check)</td>
-                <td><strong>30 / 30</strong></td>
-                <td>0.014 ms</td>
-              </tr>
-              <tr>
-                <td><strong>Total Conformance + Automated Pytest</strong></td>
-                <td><strong>810 / 810 · 119 tests</strong></td>
-                <td>100% pass</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div class="honest-note">
-            <strong>Live Claude Sonnet 5.6 Rehearsal (PFM 102):</strong> 75 XML rows → 3 categories released, <strong>72 rows (96%) withheld</strong>, 0 PII/canary leaked, replay blocked (<code>APPROVAL_DENIED</code>), revocation blocked (<code>CONSENT_REVOKED</code>) with unchanged manifest, and <strong>20/20</strong> SHA-256 + HMAC receipts verified.
-          </div>
+    <div class="work-grid">
+      <section id="review" class="section card work" aria-labelledby="review-title">
+        <div class="panel-top">
+          <div><h2 id="review-title">Human review <button class="info" data-info="review" type="button" aria-label="About human review">i</button></h2><p>Approve a specific release of consented financial evidence.</p></div>
+          <button id="simulate-mcp" class="button button-outline" type="button" disabled>Test Claude read</button>
         </div>
-
-        <!-- Right: Visual Cost & Token Economics -->
-        <div class="card metric-panel">
-          <h3>Token &amp; Rupee Economics (Visual Comparison)</h3>
-          <p class="sub">Modeled 3-turn Claude Sonnet 5.6 PFM session (300-row statement, ₹90/USD + 18% GST, prompt caching)</p>
-
-          <div class="bar-list">
-            <div class="bar-row">
-              <div class="bar-label">
-                <span>Raw ReBIT XML (naive baseline)</span>
-                <span>~27,425 input tokens</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill terra" style="width: 100%"></div></div>
-              <div class="bar-note">Heavy XML tag overhead; stripped 52.8% simply by converting to minified JSON.</div>
-            </div>
-
-            <div class="bar-row">
-              <div class="bar-label">
-                <span>Minified JSON Baseline (realistic benchmark)</span>
-                <span>₹7.69 / session (~12,950 tok)</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill gold" style="width: 72%"></div></div>
-              <div class="bar-note">Includes ~1,000 adaptive thinking/output tokens per turn; still leaks raw remarks.</div>
-            </div>
-
-            <div class="bar-row">
-              <div class="bar-label">
-                <span>Maryada Row-Level Sanitization</span>
-                <span>₹5.96 / session (−22.5%)</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill" style="width: 55%"></div></div>
-              <div class="bar-note">Net savings already include ₹0.13 Haiku 5.5 quarantine across 60 ambiguous rows.</div>
-            </div>
-
-            <div class="bar-row">
-              <div class="bar-label">
-                <span>Maryada Aggregate-Only Summary</span>
-                <span>₹4.23 / session (−44.9%)</span>
-              </div>
-              <div class="bar-track"><div class="bar-fill" style="width: 39%"></div></div>
-              <div class="bar-note">Plus pre-fetch quota caps eliminate ₹5.88–₹9.60 duplicate URCA upstream fetch fees.</div>
-            </div>
+        <div id="approvals" class="items"><p class="empty">Connect to see requests that need approval.</p></div>
+        <pre id="mcp-result" class="mcp-note" hidden></pre>
+      </section>
+      <section class="section card work" aria-labelledby="intake-title">
+        <div class="panel-top"><div><h2 id="intake-title">Signed intake <button class="info" data-info="intake" type="button" aria-label="About signed intake">i</button></h2><p>Submit an institution-signed JWS.</p></div></div>
+        <form id="intake" class="intake">
+          <label for="intake-type">Payload</label>
+          <select id="intake-type"><option value="/api/consents">Consent artefact</option><option value="/Consent/Notification">Consent status</option><option value="/api/fetch-grants">Fetch authorization</option><option value="/api/statements">Deposit or BSA statement</option></select>
+          <label for="intake-file">Signed file</label>
+          <input type="file" id="intake-file" accept=".jws,application/jose" required>
+          <div class="intake-foot">
+            <button class="button button-primary" id="intake-submit" type="submit" disabled>Submit for validation</button>
+            <button id="intake-downloads" class="link-button" type="button">Download sample PDFs &amp; .jws files</button>
           </div>
+        </form>
+      </section>
+    </div>
 
-          <div class="honest-note">
-            <strong>Transparency note:</strong> Economics above are modeled against minified JSON. Statement sanitization does <em>not</em> eliminate Claude’s 2.82× Indic token multiple on vernacular chat turns; production cost and calibrated two-judge privacy rates require an institution-approved live study.
-          </div>
-        </div>
+    <section id="receipts" class="section" aria-labelledby="receipts-title">
+      <div class="section-heading"><div><h2 id="receipts-title">Processing receipts <button class="info" data-info="receipts" type="button" aria-label="About processing receipts">i</button></h2><p id="ledger-summary">Recent decisions from the audit ledger.</p></div><div class="receipt-actions"><button id="suspend" class="button button-outline" type="button" disabled>Pause releases</button><button id="verify" class="button button-outline" type="button" disabled>Verify chain</button></div></div>
+      <div class="card table-wrap">
+        <table><thead><tr><th scope="col">Receipt</th><th scope="col">Operation</th><th scope="col">Outcome</th><th scope="col">Time</th></tr></thead><tbody id="events"><tr><td colspan="4" class="empty">Connect to see signed receipts.</td></tr></tbody></table>
       </div>
     </section>
-
-    <!-- SECTION 4: BENEFITS -->
-    <section id="benefits" class="section" aria-labelledby="benefits-title">
-      <div class="section-head">
-        <span class="section-kicker good">04 · Why Adopt Maryada</span>
-        <h2 id="benefits-title">Concrete benefits across compliance, engineering, finance, and customer trust.</h2>
-      </div>
-
-      <div class="benefits-grid">
-        <article class="card benefit-card">
-          <div class="benefit-head">
-            <span class="benefit-icon">⚖</span>
-            <h3>Compliance, Legal &amp; Risk Teams</h3>
-          </div>
-          <ul>
-            <li><strong>DPDP Act readiness (May 2027):</strong> Enforces Sec. 6(1) purpose limitation, Sec. 6(6) withdrawal cessation, and Rule 6 masking/audit safeguards in code — not prompts.</li>
-            <li><strong>Tamper-evident proof:</strong> Every allow, pending pause, and refusal commits an HMAC-signed SHA-256 receipt with verifiable chain head checkpoints.</li>
-            <li><strong>Emergency kill-switch:</strong> One-click operator suspension clears pending approvals and halts all releases immediately.</li>
-          </ul>
-        </article>
-
-        <article class="card benefit-card">
-          <div class="benefit-head">
-            <span class="benefit-icon">◈</span>
-            <h3>AI &amp; Platform Engineering Teams</h3>
-          </div>
-          <ul>
-            <li><strong>Claude 5.6 native safety:</strong> Fixed per-session MCP manifests prevent HTTP 400 thinking-block errors across revocations and suspensions.</li>
-            <li><strong>Fits existing BFSI plumbing:</strong> Works seamlessly with both ReBIT v2.0.0 Deposit XML and normalized BSA JSON (Perfios/FinBox/Ignosis outputs).</li>
-            <li><strong>Zero write blast radius:</strong> Read-only evidence surface eliminates unauthorized payments, trades, or RBI mis-selling exposure.</li>
-          </ul>
-        </article>
-
-        <article class="card benefit-card">
-          <div class="benefit-head">
-            <span class="benefit-icon gold">₹</span>
-            <h3>Finance &amp; Product Leaders</h3>
-          </div>
-          <ul>
-            <li><strong>Direct URCA fee protection:</strong> Pre-fetch grants and shared per-consent quotas stop runaway agent loops from triggering repeated ₹5.88–₹9.60 AA fetch charges.</li>
-            <li><strong>Lower multi-turn LLM spend:</strong> Modeled 22.5%–44.9% net session savings over minified JSON pay for quarantine overhead while cutting context bloat.</li>
-            <li><strong>Faster institutional sign-off:</strong> Built-in operator console and 270-case conformance suite accelerate InfoSec and DPO reviews.</li>
-          </ul>
-        </article>
-
-        <article class="card benefit-card">
-          <div class="benefit-head">
-            <span class="benefit-icon">✓</span>
-            <h3>Customers &amp; End Users</h3>
-          </div>
-          <ul>
-            <li><strong>Revocation actually works:</strong> Revoking an AA consent immediately wipes working projections and blocks the very next AI turn.</li>
-            <li><strong>No unnecessary personal profiling:</strong> Medical, education, and religious cues stay hidden from credit/MSME models and out of unnecessary prompts.</li>
-            <li><strong>Explicit human step-up:</strong> Sensitive evidence reads pause until a human confirms the exact purpose and clipped date range.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- BOTTOM CTA -->
-    <section class="cta-banner" aria-label="Try the interactive sandbox">
-      <div>
-        <h2>Test every guarantee yourself — directly in your browser.</h2>
-        <p>No install, no API keys needed. Upload real RS256-signed synthetic ReBIT files, trigger Claude MCP calls, approve once, test tamper &amp; replay denials, revoke consent live, and verify the SHA-256 receipt chain.</p>
-      </div>
-      <div class="cta-actions">
-        <a class="btn btn-saffron" href="./trial.html">Launch Interactive Sandbox Trial →</a>
-        <a class="btn btn-ghost" href="https://github.com/Yashraj88888/maryada" target="_blank" rel="noopener">View Source &amp; Docs ↗</a>
-      </div>
-    </section>
-
-    <footer>
-      <span class="footer-brand">म &nbsp; Project Maryada</span>
-      <div class="footer-links">
-        <a href="./trial.html">Interactive Sandbox Trial</a>
-        <a href="https://github.com/Yashraj88888/maryada/blob/main/TECHNICAL_README.md" target="_blank" rel="noopener">Technical Design</a>
-        <a href="https://github.com/Yashraj88888/maryada/blob/main/docs/DEPLOYMENT.md" target="_blank" rel="noopener">Deployment Runbook</a>
-        <a href="https://github.com/Yashraj88888/maryada/blob/main/KNOWN_LIMITATIONS.md" target="_blank" rel="noopener">Known Limitations</a>
-      </div>
-    </footer>
+    <footer><span class="footer-brand">म &nbsp; Maryada</span><span>Account Aggregator consent gateway</span></footer>
   </main>
+
+  <dialog id="connect-dialog" aria-labelledby="connect-title">
+    <form id="connect-form">
+      <div class="dialog-heading"><h2 id="connect-title">Connect gateway</h2><button type="button" class="info close" data-close="connect-dialog" aria-label="Close">×</button></div>
+      <p>Use the sandbox operator token below. It stays in this tab’s memory.</p>
+      <label for="operator-token">Operator token</label>
+      <input id="operator-token" type="password" required minlength="32" maxlength="128" autocomplete="off" spellcheck="false">
+      <div class="dialog-actions">
+        <button class="button button-outline" id="fill-demo-token" type="button" style="margin-right:auto;">Fill demo token</button>
+        <button class="button button-outline" type="button" data-close="connect-dialog">Cancel</button>
+        <button class="button button-primary" id="connect-submit" type="submit">Connect</button>
+      </div>
+      <p id="connect-error" class="field-error" role="alert"></p>
+    </form>
+  </dialog>
+
+  <dialog id="suspension-dialog" aria-labelledby="suspension-title">
+    <form id="suspension-form">
+      <div class="dialog-heading"><h2 id="suspension-title">Pause releases</h2><button type="button" class="info close" data-close="suspension-dialog" aria-label="Close">×</button></div>
+      <p id="suspension-copy"></p>
+      <div class="dialog-actions"><button class="button button-outline" type="button" data-close="suspension-dialog">Cancel</button><button class="button button-primary" id="suspension-submit" type="submit">Confirm</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="info-dialog" aria-labelledby="info-title">
+    <div class="dialog-heading"><h2 id="info-title"></h2><button type="button" class="info close" data-close="info-dialog" aria-label="Close">×</button></div>
+    <p id="info-description"></p>
+  </dialog>
+
+  <dialog id="downloads-dialog" class="wide-dialog" aria-labelledby="downloads-title">
+    <div class="dialog-heading"><h2 id="downloads-title">Test files &amp; PDFs</h2><button type="button" class="info close" data-close="downloads-dialog" aria-label="Close">×</button></div>
+    <p>Download the one-pager brief, trial guide, sample statement PDF, and RS256-signed <code>.jws</code> payloads to test Signed intake yourself.</p>
+    <div class="token-row">
+      <span><strong>Demo token:</strong> <code id="modal-token"></code></span>
+      <button id="copy-token" class="button button-outline" type="button">Copy</button>
+    </div>
+    <h3 class="dl-heading">PDF documents</h3>
+    <div class="dl-list">
+      <a class="dl-item" href="./downloads/Maryada-Executive-One-Pager.pdf" download="Maryada-Executive-One-Pager.pdf"><span><strong>Maryada-Executive-One-Pager.pdf</strong><small>Gap, numbers, architecture, conformance results &amp; benefits</small></span><span>Download ↓</span></a>
+      <a class="dl-item" href="./downloads/Maryada-Trial-Guide.pdf" download="Maryada-Trial-Guide.pdf"><span><strong>Maryada-Trial-Guide.pdf</strong><small>Step-by-step walkthrough with demo token &amp; expected results</small></span><span>Download ↓</span></a>
+      <a class="dl-item" href="./downloads/Synthetic-Bank-Statement-PFM-102.pdf" download="Synthetic-Bank-Statement-PFM-102.pdf"><span><strong>Synthetic-Bank-Statement-PFM-102.pdf</strong><small>Readable PDF of the 75-row synthetic Indian bank fixture</small></span><span>Download ↓</span></a>
+    </div>
+    <h3 class="dl-heading">Signed JWS files for intake (Purpose 102 · Personal finance)</h3>
+    <div class="dl-list">
+      <a class="dl-item" href="./demo-files/pfm-102/01-consent.jws" download="01-consent.jws"><span><strong>01-consent.jws</strong><small>Route: Consent artefact</small></span><span>Download ↓</span></a>
+      <a class="dl-item" href="./demo-files/pfm-102/02-active-status.jws" download="02-active-status.jws"><span><strong>02-active-status.jws</strong><small>Route: Consent status (ACTIVE, seq #1)</small></span><span>Download ↓</span></a>
+      <a class="dl-item" href="./demo-files/pfm-102/03-fetch-grant.jws" download="03-fetch-grant.jws"><span><strong>03-fetch-grant.jws</strong><small>Route: Fetch authorization</small></span><span>Download ↓</span></a>
+      <a class="dl-item" href="./demo-files/pfm-102/04-deposit-statement.jws" download="04-deposit-statement.jws"><span><strong>04-deposit-statement.jws</strong><small>Route: Deposit or BSA statement (ReBIT v2.0.0 XML)</small></span><span>Download ↓</span></a>
+      <a class="dl-item" href="./demo-files/pfm-102/05-revoked-status.jws" download="05-revoked-status.jws"><span><strong>05-revoked-status.jws</strong><small>Route: Consent status (REVOKED, seq #2)</small></span><span>Download ↓</span></a>
+    </div>
+    <h3 class="dl-heading">Negative security test files (expected denials)</h3>
+    <div class="dl-list">
+      <a class="dl-item" href="./demo-files/negative-tests/invalid-view-105-consent.jws" download="invalid-view-105-consent.jws"><span><strong>invalid-view-105-consent.jws</strong><small>Consent artefact → expects MODE_UNSUPPORTED</small></span><span>Download ↓</span></a>
+      <a class="dl-item" href="./demo-files/negative-tests/tampered-statement.jws" download="tampered-statement.jws"><span><strong>tampered-statement.jws</strong><small>Deposit statement → expects INVALID_SIGNATURE</small></span><span>Download ↓</span></a>
+      <a class="dl-item" href="./demo-files/negative-tests/exceeds-quota-fetch.jws" download="exceeds-quota-fetch.jws"><span><strong>exceeds-quota-fetch.jws</strong><small>Fetch authorization → expects FETCH_LIMIT</small></span><span>Download ↓</span></a>
+    </div>
+    <div class="dialog-actions"><button class="button button-primary" type="button" data-close="downloads-dialog">Done</button></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
 </body>
 </html>

@@ -25,10 +25,13 @@ the institution's existing controls.
 - A 270-case synthetic conformance suite and an opt-in paired live study against
   minified JSON. Live cost and privacy scores require a provider run and calibration.
 
-## Executive One-Pager & Interactive Trial (GitHub Pages)
+## Interactive Console & Downloadable Test Pack
 
-- **Executive One-Pager**: [`docs/index.html`](docs/index.html) ([live on GitHub Pages](https://yashraj88888.github.io/maryada/)) — covers the Indian AA/MCP runtime consent gap with verified facts & numbers, Maryada’s 5-gate architecture, conformance results, modeled economics, and stakeholder benefits.
-- **Interactive Browser Trial**: [`docs/trial.html`](docs/trial.html) ([launch sandbox](https://yashraj88888.github.io/maryada/trial.html)) — runs entirely in the browser with zero backend setup using Web Crypto RS256 verification, real ReBIT v2.0.0 XML parsing, downloadable signed `.jws` fixtures, a built-in Claude MCP client simulator, negative tamper/quota tests, and SHA-256 + HMAC receipt chain verification.
+The static console in [`docs/index.html`](docs/index.html) preserves the exact
+operator console UI and runs client-side via Web Crypto RS256 and SHA-256
+verification. Click **Test files & PDFs** in the console to download the
+Executive One-Pager PDF, Trial Guide PDF, Synthetic Bank Statement PDF, and
+signed `.jws` payloads (including negative tamper/quota tests).
 
 To publish on GitHub Pages after pushing this repository:
 
