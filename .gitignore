@@ -1,0 +1,52 @@
+# Secrets, environment files, and private keys
+.env
+.env.*
+*.env
+!.env.example
+fixtures/dev_keys/
+*_private_key*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+trusted-keys.json
+secrets/
+
+# Local runtime state, databases, and run artifacts
+.maryada/
+.maryada-runs/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+
+# Audio, video, voiceover scripts, and local media builds
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.aac
+*.mp4
+*.mov
+*.mkv
+*.webm
+*Voiceover*
+build/
+scripts/render_voiceover*.py
+
+# Python, testing, caches, and OS files
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.hypothesis/
+dist/
+coverage.json
+.coverage*
+.DS_Store
+
+# Downloaded raw third-party datasets (re-fetched via scripts/fetch_data.py)
+data/raw/

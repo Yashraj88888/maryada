@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163730">
+  <meta name="description" content="Maryada operator console for consent, human approval and audit receipts.">
+  <title>Maryada · Consent Gateway</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">म</span><span>Maryada</span></a>
+      <nav aria-label="Console"><a href="#overview">Overview</a><a href="#review">Review</a><a href="#receipts">Receipts</a></nav>
+      <button id="connect-button" class="button button-outline" type="button"><span class="connection-dot"></span><span id="connect-label">Connect gateway</span></button>
+    </div>
+  </header>
+
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="hero-dot"></span> Account Aggregator · Claude MCP</span>
+        <h1 id="hero-title">Consent, enforced.</h1>
+        <p>A consent boundary for financial data. Inspect what was allowed, what was blocked, and what needed human approval.</p>
+        <div class="hero-actions"><a href="#review" class="button saffron">Review requests <span aria-hidden="true">↗</span></a><button class="button hero-info" data-info="hero" aria-label="About the consent gateway">i</button></div>
+      </div>
+      <div class="jali" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span></span></div>
+    </section>
+
+    <section id="overview" class="section" aria-labelledby="overview-title">
+      <div class="section-heading">
+        <div><h2 id="overview-title">Gateway overview <button class="info" data-info="overview" aria-label="About gateway overview">i</button></h2><p id="overview-status">Connect to see live gateway activity.</p></div>
+        <button id="refresh" class="button button-outline" disabled><span aria-hidden="true">↻</span> Refresh</button>
+      </div>
+      <div class="metrics">
+        <article class="card metric">
+          <div class="metric-top"><span class="metric-icon">≋</span><button class="info" data-info="statements" aria-label="About available statements">i</button></div>
+          <strong id="available">—</strong><h3>Available statements</h3><p>Within consent and retention limits</p>
+        </article>
+        <article class="card metric">
+          <div class="metric-top"><span class="metric-icon gold">◷</span><button class="info" data-info="pending" aria-label="About pending approvals">i</button></div>
+          <strong id="pending">—</strong><h3>Pending approvals</h3><p>Waiting for human review</p>
+        </article>
+        <article class="card metric">
+          <div class="metric-top"><span class="metric-icon terra">⊘</span><button class="info" data-info="denied" aria-label="About recorded denials">i</button></div>
+          <strong id="denied">—</strong><h3>Recorded denials</h3><p>Signed receipts for blocked decisions</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section flow-section" aria-labelledby="flow-title">
+      <div class="section-heading"><div><h2 id="flow-title">Consent path <button class="info" data-info="flow" aria-label="About the consent path">i</button></h2><p>Select a stage to see what it checks.</p></div></div>
+      <div class="card flow">
+        <div class="steps" role="group" aria-label="Pipeline stages">
+          <button class="step" data-stage="consent" aria-pressed="true"><span class="step-symbol">⌾</span><span>Consent</span></button>
+          <button class="step" data-stage="vault" aria-pressed="false"><span class="step-symbol">◈</span><span>Vault</span></button>
+          <button class="step" data-stage="quarantine" aria-pressed="false"><span class="step-symbol">◇</span><span>Quarantine</span></button>
+          <button class="step" data-stage="approval" aria-pressed="false"><span class="step-symbol">✓</span><span>Approval</span></button>
+          <button class="step" data-stage="receipt" aria-pressed="false"><span class="step-symbol">≡</span><span>Receipt</span></button>
+        </div>
+        <div class="stage-detail" aria-live="polite"><strong id="stage-title">Signed scope</strong><p id="stage-copy">The signed consent limits who can request financial data, for which purpose and dates.</p></div>
+      </div>
+    </section>
+
+    <div class="work-grid">
+      <section id="review" class="section card work" aria-labelledby="review-title">
+        <div class="panel-top"><div><h2 id="review-title">Human review <button class="info" data-info="review" aria-label="About human review">i</button></h2><p>Approve a specific release of consented financial evidence.</p></div></div>
+        <div id="approvals" class="items"><p class="empty">Connect to see requests that need approval.</p></div>
+      </section>
+      <section class="section card work" aria-labelledby="intake-title">
+        <div class="panel-top"><div><h2 id="intake-title">Signed intake <button class="info" data-info="intake" aria-label="About signed intake">i</button></h2><p>Submit an institution-signed JWS.</p></div></div>
+        <form id="intake" class="intake">
+          <label for="intake-type">Payload</label>
+          <select id="intake-type"><option value="/api/consents">Consent artefact</option><option value="/Consent/Notification">Consent status</option><option value="/api/fetch-grants">Fetch authorization</option><option value="/api/statements">Deposit or BSA statement</option></select>
+          <label for="intake-file">Signed file</label>
+          <input type="file" id="intake-file" accept=".jws,application/jose" required>
+          <button class="button button-primary" id="intake-submit" disabled>Submit for validation</button>
+        </form>
+      </section>
+    </div>
+
+    <section id="receipts" class="section" aria-labelledby="receipts-title">
+      <div class="section-heading"><div><h2 id="receipts-title">Processing receipts <button class="info" data-info="receipts" aria-label="About processing receipts">i</button></h2><p id="ledger-summary">Recent decisions from the audit ledger.</p></div><div class="receipt-actions"><button id="suspend" class="button button-outline" disabled>Pause releases</button><button id="verify" class="button button-outline" disabled>Verify chain</button></div></div>
+      <div class="card table-wrap">
+        <table><thead><tr><th scope="col">Receipt</th><th scope="col">Operation</th><th scope="col">Outcome</th><th scope="col">Time</th></tr></thead><tbody id="events"><tr><td colspan="4" class="empty">Connect to see signed receipts.</td></tr></tbody></table>
+      </div>
+    </section>
+    <footer><span class="footer-brand">म &nbsp; Maryada</span><span>Account Aggregator consent gateway</span></footer>
+  </main>
+
+  <dialog id="connect-dialog" aria-labelledby="connect-title">
+    <form id="connect-form">
+      <div class="dialog-heading"><h2 id="connect-title">Connect gateway</h2><button type="button" class="info close" data-close="connect-dialog" aria-label="Close">×</button></div>
+      <p>Use the operator token from your local configuration. It stays in this tab’s memory.</p>
+      <label for="operator-token">Operator token</label>
+      <input id="operator-token" type="password" required minlength="32" maxlength="128" autocomplete="off" spellcheck="false">
+      <div class="dialog-actions"><button class="button button-outline" type="button" data-close="connect-dialog">Cancel</button><button class="button button-primary" id="connect-submit">Connect</button></div>
+      <p id="connect-error" class="field-error" role="alert"></p>
+    </form>
+  </dialog>
+  <dialog id="suspension-dialog" aria-labelledby="suspension-title">
+    <form id="suspension-form">
+      <div class="dialog-heading"><h2 id="suspension-title">Pause releases</h2><button type="button" class="info close" data-close="suspension-dialog" aria-label="Close">×</button></div>
+      <p id="suspension-copy"></p>
+      <div class="dialog-actions"><button class="button button-outline" type="button" data-close="suspension-dialog">Cancel</button><button class="button button-primary" id="suspension-submit">Confirm</button></div>
+    </form>
+  </dialog>
+  <dialog id="info-dialog" aria-labelledby="info-title">
+    <div class="dialog-heading"><h2 id="info-title"></h2><button type="button" class="info close" data-close="info-dialog" aria-label="Close">×</button></div>
+    <p id="info-description"></p>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

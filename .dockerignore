@@ -1,0 +1,11 @@
+**
+!pyproject.toml
+!uv.lock
+!README.md
+!maryada_mcp
+!maryada_mcp/**
+!maryada_bench
+!maryada_bench/**
+!docker
+!docker/healthcheck.py
+**/__pycache__/

@@ -1,0 +1,23 @@
+name: Quality gates
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: astral-sh/setup-uv@e92bafb6253dcd438e0484186d7669ea7a8ca1cc
+        with:
+          version: "0.14.0"
+          enable-cache: false
+      - run: uv sync --locked --python 3.11 --all-extras
+      - run: uv run --locked ruff check . && uv run --locked ruff format --check .
+      - run: uv run --locked --all-extras mypy --strict maryada_mcp maryada_bench scripts docker
+      - run: uv run --locked --all-extras pytest --cov=maryada_mcp.core --cov-branch --cov-report=json
+      - run: uv run --locked python scripts/check_coverage.py coverage.json
+      - run: node --check maryada_mcp/web/app.js && node --check docs/assets/demo-bundle.js && node --check docs/assets/gateway-engine.js && node --check docs/assets/app.js
+      - run: docker build --tag maryada-mcp:ci .
