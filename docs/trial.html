@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#163730">
+  <meta name="description" content="Maryada interactive operator console trial for Account Aggregator consent enforcement, human approval, and signed audit receipts.">
+  <title>Maryada · Interactive Consent Gateway Trial</title>
+  <link rel="stylesheet" href="./assets/style.css">
+  <script src="./assets/demo-bundle.js" defer></script>
+  <script src="./assets/gateway-engine.js" defer></script>
+  <script src="./assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand-wrap">
+        <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">म</span><span>Maryada</span></a>
+        <span class="sandbox-pill" title="Runs 100% locally in your browser using Web Crypto RS256 & SHA-256">Interactive Trial</span>
+      </div>
+      <nav aria-label="Console">
+        <a href="./index.html">← One-Pager</a>
+        <a href="#walkthrough">Walkthrough</a>
+        <a href="#overview">Overview</a>
+        <a href="#review">Intake &amp; Review</a>
+        <a href="#mcp-trial">Claude MCP</a>
+        <a href="#receipts">Receipts</a>
+      </nav>
+      <button id="connect-button" class="button button-outline" type="button">
+        <span class="connection-dot"></span>
+        <span id="connect-label">Connect gateway</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="hero-dot"></span> Account Aggregator · Claude MCP · Live Browser Trial</span>
+        <h1 id="hero-title">Consent, enforced.</h1>
+        <p>Try the full Maryada consent boundary directly in your browser. Verify real RS256-signed ReBIT payloads, review Claude MCP requests, revoke consent mid-conversation, and verify the SHA-256 receipt chain.</p>
+        <div class="hero-actions">
+          <button id="hero-quick-connect" class="button saffron" type="button">Quick-connect sandbox <span aria-hidden="true">→</span></button>
+          <a href="#walkthrough" class="button button-ghost">Guided steps &amp; files <span aria-hidden="true">↓</span></a>
+          <button class="button hero-info" data-info="hero" type="button" aria-label="About the interactive trial">i</button>
+        </div>
+      </div>
+      <div class="jali" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><span></span></div>
+    </section>
+
+    <section id="walkthrough" class="section" aria-labelledby="walkthrough-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="walkthrough-title">Try it yourself <button class="info" data-info="walkthrough" type="button" aria-label="About the interactive walkthrough">i</button></h2>
+          <p>Everything you need is ready below — sandbox token, downloadable RS256-signed <code>.jws</code> files, negative tests, and a live checklist.</p>
+        </div>
+        <button id="reset-demo" class="button button-outline" type="button"><span aria-hidden="true">↺</span> Reset trial</button>
+      </div>
+
+      <div class="card trial-card">
+        <div class="scenario-bar">
+          <div class="scenario-tabs" role="group" aria-label="Demo scenario">
+            <button class="scenario-tab" data-scenario="pfm-102" aria-pressed="true" type="button">
+              <span>Purpose 102 · Personal Finance</span>
+              <small>get_budget_summary</small>
+            </button>
+            <button class="scenario-tab" data-scenario="msme-103" aria-pressed="false" type="button">
+              <span>Purpose 103 · MSME Cash Flow</span>
+              <small>get_cashflow_evidence</small>
+            </button>
+          </div>
+          <div class="kit-actions">
+            <a class="button button-outline button-sm" href="./demo-files/aa_public_key.pem" download="aa_public_key.pem">AA public key</a>
+            <a class="button button-outline button-sm" href="./demo-files/fiu_public_key.pem" download="fiu_public_key.pem">FIU public key</a>
+          </div>
+        </div>
+        <p id="scenario-description" class="scenario-desc"></p>
+
+        <div class="token-strip">
+          <div class="token-info">
+            <strong>Sandbox operator token:</strong>
+            <code id="demo-token-display" class="token-code"></code>
+          </div>
+          <div class="kit-actions">
+            <button id="copy-token" class="button button-outline button-sm" type="button">Copy token</button>
+            <button id="strip-quick-connect" class="button button-primary button-sm" type="button">Connect with token</button>
+          </div>
+        </div>
+
+        <div class="trial-columns">
+          <div>
+            <div class="trial-subhead">
+              <span>Step-by-step test guide</span>
+              <span id="progress-label">0 / 8 completed</span>
+            </div>
+            <ol id="checklist" class="checklist"></ol>
+          </div>
+
+          <div>
+            <div class="trial-subhead">
+              <span>Signed demo files (.jws)</span>
+              <span>Download or stage directly</span>
+            </div>
+            <div id="kit-files" class="kit-list"></div>
+
+            <div class="kit-divider">Negative &amp; tamper tests (prove deterministic denials)</div>
+            <div id="negative-files" class="kit-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview" class="section" aria-labelledby="overview-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="overview-title">Gateway overview <button class="info" data-info="overview" type="button" aria-label="About gateway overview">i</button></h2>
+          <p id="overview-status">Connect to see live gateway activity.</p>
+        </div>
+        <button id="refresh" class="button button-outline" type="button" disabled><span aria-hidden="true">↻</span> Refresh</button>
+      </div>
+      <div class="metrics">
+        <article class="card metric">
+          <div class="metric-top"><span class="metric-icon">≋</span><button class="info" data-info="statements" type="button" aria-label="About available statements">i</button></div>
+          <strong id="available">—</strong>
+          <h3>Available statements</h3>
+          <p>Within consent and retention limits</p>
+        </article>
+        <article class="card metric">
+          <div class="metric-top"><span class="metric-icon gold">◷</span><button class="info" data-info="pending" type="button" aria-label="About pending approvals">i</button></div>
+          <strong id="pending">—</strong>
+          <h3>Pending approvals</h3>
+          <p>Waiting for human review</p>
+        </article>
+        <article class="card metric">
+          <div class="metric-top"><span class="metric-icon terra">⊘</span><button class="info" data-info="denied" type="button" aria-label="About recorded denials">i</button></div>
+          <strong id="denied">—</strong>
+          <h3>Recorded denials</h3>
+          <p>Signed receipts for blocked decisions</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section flow-section" aria-labelledby="flow-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="flow-title">Consent path <button class="info" data-info="flow" type="button" aria-label="About the consent path">i</button></h2>
+          <p>Select a stage to see what it checks. Updates automatically as you progress through the trial.</p>
+        </div>
+      </div>
+      <div class="card flow">
+        <div class="steps" role="group" aria-label="Pipeline stages">
+          <button class="step" data-stage="consent" aria-pressed="true" type="button"><span class="step-symbol">⌾</span><span>Consent</span></button>
+          <button class="step" data-stage="vault" aria-pressed="false" type="button"><span class="step-symbol">◈</span><span>Vault</span></button>
+          <button class="step" data-stage="quarantine" aria-pressed="false" type="button"><span class="step-symbol">◇</span><span>Quarantine</span></button>
+          <button class="step" data-stage="approval" aria-pressed="false" type="button"><span class="step-symbol">✓</span><span>Approval</span></button>
+          <button class="step" data-stage="receipt" aria-pressed="false" type="button"><span class="step-symbol">≡</span><span>Receipt</span></button>
+        </div>
+        <div class="stage-detail" aria-live="polite">
+          <strong id="stage-title">Signed scope</strong>
+          <p id="stage-copy">The signed consent limits who can request financial data, for which purpose and dates.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="work-grid">
+      <section id="review" class="section card work" aria-labelledby="review-title">
+        <div class="panel-top">
+          <div>
+            <h2 id="review-title">Human review <button class="info" data-info="review" type="button" aria-label="About human review">i</button></h2>
+            <p>Approve or decline a single-use release of consented financial evidence.</p>
+          </div>
+        </div>
+        <div id="approvals" class="items"><p class="empty">Connect to see requests that need approval.</p></div>
+      </section>
+
+      <section id="intake-section" class="section card work" aria-labelledby="intake-title">
+        <div class="panel-top">
+          <div>
+            <h2 id="intake-title">Signed intake <button class="info" data-info="intake" type="button" aria-label="About signed intake">i</button></h2>
+            <p>Upload any downloaded <code>.jws</code> file or stage one from the Demo Kit above. Verified via Web Crypto RS256.</p>
+          </div>
+        </div>
+        <form id="intake" class="intake">
+          <label for="intake-type">Payload route</label>
+          <select id="intake-type">
+            <option value="/api/consents">POST /api/consents · Consent artefact</option>
+            <option value="/Consent/Notification">POST /Consent/Notification · Consent status</option>
+            <option value="/api/fetch-grants">POST /api/fetch-grants · Fetch authorization</option>
+            <option value="/api/statements">POST /api/statements · Deposit or BSA statement</option>
+          </select>
+          <label for="intake-file">Signed JWS file</label>
+          <input type="file" id="intake-file" accept=".jws,application/jose,text/plain">
+          <div id="staged-indicator" class="staged-banner" hidden>
+            <span id="staged-name"></span>
+            <button id="clear-staged" class="button button-outline button-sm" type="button">Clear</button>
+          </div>
+          <button class="button button-primary" id="intake-submit" type="submit" disabled>Submit for validation</button>
+        </form>
+      </section>
+    </div>
+
+    <section id="mcp-trial" class="section" aria-labelledby="mcp-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="mcp-title">Claude MCP client simulator <button class="info" data-info="mcp" type="button" aria-label="About the Claude MCP simulator">i</button></h2>
+          <p>Act as Claude calling the consent-bound MCP server. Test approval pausing, minimized release, one-use replay denial, and revocation.</p>
+        </div>
+      </div>
+
+      <div class="work-grid">
+        <div class="card work">
+          <div class="mcp-form">
+            <div class="manifest-box">
+              <div><strong>Pinned session manifest (<code>tools/list</code>)</strong> · immutable across revocation</div>
+              <div id="mcp-manifest-summary" style="margin-top:4px;"></div>
+            </div>
+
+            <div class="date-pair">
+              <div>
+                <label for="mcp-start">Requested start (ISO 8601)</label>
+                <input id="mcp-start" type="text" spellcheck="false">
+              </div>
+              <div>
+                <label for="mcp-end">Requested end (ISO 8601)</label>
+                <input id="mcp-end" type="text" spellcheck="false">
+              </div>
+            </div>
+
+            <div class="mcp-actions">
+              <button id="mcp-call" class="button saffron" type="button" disabled>Send MCP tool call</button>
+              <button id="mcp-list-tools" class="button button-outline" type="button" disabled>Check tools/list</button>
+              <button id="mcp-wrong-tool" class="button button-outline" type="button" disabled>Test wrong tool (SCOPE_DENIED)</button>
+            </div>
+            <div class="mcp-actions">
+              <button id="mcp-clip-dates" class="button button-outline button-sm" type="button" disabled>Test out-of-window date</button>
+              <button id="mcp-reset-dates" class="button button-outline button-sm" type="button" disabled>Restore consented dates</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card work">
+          <div class="panel-top" style="margin-bottom:8px;">
+            <div>
+              <h3>Gateway response to Claude</h3>
+              <p id="mcp-response-meta">Connect and upload the signed statement, then send an MCP tool call.</p>
+            </div>
+          </div>
+          <pre id="mcp-output" class="code-panel">{ "hint": "Waiting for an MCP call from the simulator on the left." }</pre>
+          <div id="privacy-summary" class="privacy-bar" hidden>
+            <div id="privacy-chips" class="privacy-chips"></div>
+            <div>
+              <button id="open-diff" class="button button-primary button-sm" type="button">Compare raw ReBIT XML vs. released JSON</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="receipts" class="section" aria-labelledby="receipts-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="receipts-title">Processing receipts <button class="info" data-info="receipts" type="button" aria-label="About processing receipts">i</button></h2>
+          <p id="ledger-summary">Recent decisions from the SHA-256 hash-chained audit ledger.</p>
+        </div>
+        <div class="receipt-actions">
+          <button id="suspend" class="button button-outline" type="button" disabled>Pause releases</button>
+          <button id="verify" class="button button-outline" type="button" disabled>Verify chain</button>
+        </div>
+      </div>
+      <div class="card table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Receipt</th>
+              <th scope="col">Operation</th>
+              <th scope="col">Outcome</th>
+              <th scope="col">Entry SHA-256</th>
+              <th scope="col">Time</th>
+            </tr>
+          </thead>
+          <tbody id="events">
+            <tr><td colspan="5" class="empty">Connect to see signed receipts.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span class="footer-brand">म &nbsp; Maryada</span>
+      <span><a href="./index.html" style="text-decoration:underline;text-underline-offset:4px;">← Back to Executive One-Pager</a> · Interactive browser trial · Real Web Crypto RS256 &amp; SHA-256 verification</span>
+    </footer>
+  </main>
+
+  <dialog id="connect-dialog" aria-labelledby="connect-title">
+    <form id="connect-form">
+      <div class="dialog-heading">
+        <h2 id="connect-title">Connect gateway</h2>
+        <button type="button" class="info close" data-close="connect-dialog" aria-label="Close">×</button>
+      </div>
+      <p>Paste the sandbox operator token below (or click <em>Fill sandbox token</em>). It stays only in this tab’s memory.</p>
+      <label for="operator-token">Operator token</label>
+      <input id="operator-token" type="password" required minlength="32" maxlength="128" autocomplete="off" spellcheck="false">
+      <div class="dialog-actions">
+        <button class="button button-outline button-sm" id="fill-demo-token" type="button" style="margin-right:auto;">Fill sandbox token</button>
+        <button class="button button-outline" type="button" data-close="connect-dialog">Cancel</button>
+        <button class="button button-primary" id="connect-submit" type="submit">Connect</button>
+      </div>
+      <p id="connect-error" class="field-error" role="alert"></p>
+    </form>
+  </dialog>
+
+  <dialog id="suspension-dialog" aria-labelledby="suspension-title">
+    <form id="suspension-form">
+      <div class="dialog-heading">
+        <h2 id="suspension-title">Pause releases</h2>
+        <button type="button" class="info close" data-close="suspension-dialog" aria-label="Close">×</button>
+      </div>
+      <p id="suspension-copy"></p>
+      <div class="dialog-actions">
+        <button class="button button-outline" type="button" data-close="suspension-dialog">Cancel</button>
+        <button class="button button-primary" id="suspension-submit" type="submit">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="info-dialog" aria-labelledby="info-title">
+    <div class="dialog-heading">
+      <h2 id="info-title"></h2>
+      <button type="button" class="info close" data-close="info-dialog" aria-label="Close">×</button>
+    </div>
+    <p id="info-description"></p>
+  </dialog>
+
+  <dialog id="inspect-dialog" class="wide-dialog" aria-labelledby="inspect-title">
+    <div class="dialog-heading">
+      <h2 id="inspect-title">Inspect signed JWS</h2>
+      <button type="button" class="info close" data-close="inspect-dialog" aria-label="Close">×</button>
+    </div>
+    <p id="inspect-subtitle"></p>
+    <pre id="inspect-content" class="code-panel" style="max-height:420px;"></pre>
+    <div class="dialog-actions">
+      <button type="button" class="button button-outline" data-close="inspect-dialog">Close</button>
+    </div>
+  </dialog>
+
+  <dialog id="diff-dialog" class="wide-dialog" aria-labelledby="diff-title">
+    <div class="dialog-heading">
+      <h2 id="diff-title">Boundary comparison: Raw ReBIT XML vs. Released MCP JSON</h2>
+      <button type="button" class="info close" data-close="diff-dialog" aria-label="Close">×</button>
+    </div>
+    <p>Everything on the left stayed inside the gateway. Only the minimized canonical JSON on the right reached Claude.</p>
+    <div class="diff-grid">
+      <div class="diff-col">
+        <h3>Kept inside gateway (Raw ReBIT XML excerpt)</h3>
+        <pre id="diff-raw" class="code-panel" style="max-height:360px;"></pre>
+      </div>
+      <div class="diff-col">
+        <h3>Released to Claude (MCP tool result)</h3>
+        <pre id="diff-released" class="code-panel" style="max-height:360px;"></pre>
+      </div>
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="button button-outline" data-close="diff-dialog">Close</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
